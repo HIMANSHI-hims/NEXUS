@@ -12,6 +12,14 @@ The project follows a microservices architecture, where application components a
 - Implement REST APIs for service communication.
 - Explore container-based application deployment and management.
 
+## Working of NEXUS
+- Divide the application: We divide the backend into smaller, independent services, such as User Service, Order Service and Notification Service.
+- Containerize them: We package each service into its own Docker container.
+- Deploy and manage them: We use Kubernetes to deploy, manage and scale these containers. In our project, we'll do this locally rather than paying for a cloud provider.
+- Client sends a request: The frontend sends a request to the API Gateway.
+- Gateway routes the request: It identifies which service should handle the request and forwards it.
+- Service executes: The respective service processes the request and returns the response through the Gateway.
+
 ## Tech Stack
 - **Backend:** Python
 - **Framework:** FastAPI
