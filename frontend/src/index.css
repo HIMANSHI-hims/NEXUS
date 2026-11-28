@@ -1,0 +1,71 @@
+
+/* =================================
+   NEXUS - Global Styles
+================================= */
+
+/* 1. Color palette */
+:root {
+  --color-background: #192629;
+  --color-surface: #304347;
+  --color-primary: #547C7A;
+  --color-accent: #91AAA1;
+  --color-text: #DCE5DF;
+
+  --color-muted: #A5B5AE;
+  --color-border: rgba(145, 170, 161, 0.18);
+
+  --color-success: #91AAA1;
+  --color-danger: #C98282;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* 2. Reset default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 3. Main document styling */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* 4. Default element styling */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 5. Selection styling */
+::selection {
+  background: var(--color-primary);
+  color: var(--color-text);
+}

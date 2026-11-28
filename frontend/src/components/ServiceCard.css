@@ -1,0 +1,73 @@
+
+/* =================================
+   NEXUS - Service Card Styles
+================================= */
+
+.service-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  padding: 22px;
+  min-height: 150px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition: border-color 0.2s ease;
+}
+
+.service-card:hover {
+  border-color: var(--color-accent);
+}
+
+/* Card header */
+.service-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-card-header h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Service status */
+.service-status {
+  font-size: 10px;
+  padding: 5px 9px;
+  border-radius: 20px;
+}
+
+.service-status.running {
+  color: var(--color-accent);
+  background-color: rgba(145, 170, 161, 0.12);
+}
+
+.service-status.stopped {
+  color: var(--color-danger);
+  background-color: rgba(201, 130, 130, 0.12);
+}
+
+/* Description */
+.service-description {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-top: 15px;
+}
+
+/* Footer */
+.service-card-footer {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 20px;
+  padding-top: 12px;
+
+  border-top: 1px solid var(--color-border);
+
+  font-size: 11px;
+  color: var(--color-muted);
+}
