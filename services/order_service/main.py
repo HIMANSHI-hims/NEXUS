@@ -8,8 +8,18 @@ app = FastAPI(
 )
 
 orders = [
-    {"order_id": 101, "user_id": 1, "product": "Laptop", "amount": 55000},
-    {"order_id": 102, "user_id": 2, "product": "Headphones", "amount": 2500}
+    {
+        "order_id": 101,
+        "user_id": 1,
+        "product": "Laptop",
+        "amount": 55000
+    },
+    {
+        "order_id": 102,
+        "user_id": 2,
+        "product": "Headphones",
+        "amount": 2500
+    }
 ]
 
 
