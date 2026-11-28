@@ -8,9 +8,9 @@ app = FastAPI(
     version="1.0.0"
 )
 
-USER_SERVICE = "http://localhost:8002"
-ORDER_SERVICE = "http://localhost:8003"
-NOTIFICATION_SERVICE = "http://localhost:8004"
+USER_SERVICE = "http://host.docker.internal:8002"
+ORDER_SERVICE = "http://host.docker.internal:8003"
+NOTIFICATION_SERVICE = "http://host.docker.internal:8004"
 
 
 @app.get("/users")
