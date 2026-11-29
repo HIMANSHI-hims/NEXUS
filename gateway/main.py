@@ -1,4 +1,4 @@
-
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
 import httpx
 
@@ -7,7 +7,13 @@ app = FastAPI(
     description="Central entry point for NEXUS microservices",
     version="1.0.0"
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 USER_SERVICE = "http://host.docker.internal:8002"
 ORDER_SERVICE = "http://host.docker.internal:8003"
 NOTIFICATION_SERVICE = "http://host.docker.internal:8004"

@@ -1,0 +1,135 @@
+
+/* =================================
+   NEXUS - Infrastructure Styles
+================================= */
+
+.infrastructure {
+  width: 100%;
+  padding: 35px;
+}
+
+/* Page heading */
+.infrastructure-heading {
+  margin-bottom: 30px;
+}
+
+.infrastructure-heading h1 {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.infrastructure-heading p {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Summary cards */
+.infra-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.infra-summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 23px;
+}
+
+.infra-summary-card span {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.infra-summary-card h2 {
+  font-size: 23px;
+  font-weight: 500;
+  margin: 15px 0 8px;
+}
+
+.infra-summary-card p {
+  font-size: 11px;
+  color: var(--color-accent);
+}
+
+/* Container section */
+.infra-services {
+  margin-bottom: 40px;
+}
+
+.infra-section-heading {
+  margin-bottom: 20px;
+}
+
+.infra-section-heading h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.infra-section-heading p {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.infra-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+/* Port table */
+.port-table-wrapper {
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.port-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.port-table th,
+.port-table td {
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 12px;
+}
+
+.port-table th {
+  color: var(--color-accent);
+  font-weight: 500;
+  background-color: rgba(145, 170, 161, 0.06);
+}
+
+.port-table td {
+  color: var(--color-muted);
+}
+
+.port-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+  .infra-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .infrastructure {
+    padding: 20px;
+  }
+
+  .infra-summary,
+  .infra-service-grid {
+    grid-template-columns: 1fr;
+  }
+}

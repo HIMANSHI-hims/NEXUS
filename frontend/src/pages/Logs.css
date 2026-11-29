@@ -1,0 +1,132 @@
+
+/* =================================
+   NEXUS - System Logs Styles
+================================= */
+
+.logs-page {
+  width: 100%;
+  padding: 35px;
+}
+
+/* Page heading */
+.logs-heading {
+  margin-bottom: 30px;
+}
+
+.logs-heading h1 {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.logs-heading p {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Summary cards */
+.logs-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.logs-summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 23px;
+}
+
+.logs-summary-card span {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.logs-summary-card h2 {
+  font-size: 25px;
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+/* Logs section */
+.logs-section-heading {
+  margin-bottom: 20px;
+}
+
+.logs-section-heading h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.logs-section-heading p {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* Logs table */
+.logs-table-wrapper {
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.logs-table th,
+.logs-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.logs-table th {
+  color: var(--color-accent);
+  font-weight: 500;
+  background-color: rgba(145, 170, 161, 0.06);
+}
+
+.logs-table td {
+  color: var(--color-muted);
+}
+
+.logs-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Log severity */
+.log-level {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.log-level.info {
+  color: #91AAA1;
+  background-color: rgba(145, 170, 161, 0.12);
+}
+
+.log-level.success {
+  color: #A3C9A8;
+  background-color: rgba(163, 201, 168, 0.12);
+}
+
+/* Responsive layout */
+@media (max-width: 750px) {
+  .logs-page {
+    padding: 20px;
+  }
+
+  .logs-summary {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,136 @@
+
+/* =================================
+   NEXUS - Orders Page Styles
+================================= */
+
+.orders-page {
+  width: 100%;
+  padding: 35px;
+}
+
+/* Page heading */
+.orders-heading {
+  margin-bottom: 30px;
+}
+
+.orders-heading h1 {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.orders-heading p {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Summary cards */
+.order-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.order-summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 23px;
+}
+
+.order-summary-card span {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.order-summary-card h2 {
+  font-size: 25px;
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+/* Orders section */
+.orders-section {
+  margin-top: 20px;
+}
+
+.orders-section-heading {
+  margin-bottom: 20px;
+}
+
+.orders-section-heading h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.orders-section-heading p {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* Table */
+.orders-table-wrapper {
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.orders-table th {
+  color: var(--color-accent);
+  font-weight: 500;
+  background-color: rgba(145, 170, 161, 0.06);
+}
+
+.orders-table td {
+  color: var(--color-muted);
+}
+
+.orders-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Order status */
+.order-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.order-status.processing {
+  color: #D8C49A;
+  background-color: rgba(216, 196, 154, 0.12);
+}
+
+.order-status.delivered {
+  color: var(--color-accent);
+  background-color: rgba(145, 170, 161, 0.12);
+}
+
+/* Responsive layout */
+@media (max-width: 750px) {
+  .orders-page {
+    padding: 20px;
+  }
+
+  .order-summary {
+    grid-template-columns: 1fr;
+  }
+}
