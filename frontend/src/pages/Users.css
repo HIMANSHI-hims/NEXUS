@@ -126,3 +126,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Backend error message */
+.users-error {
+  color: var(--color-danger);
+  font-size: 12px;
+  margin-bottom: 18px;
+}

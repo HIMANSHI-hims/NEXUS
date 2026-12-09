@@ -1,7 +1,25 @@
+
 import ServiceCard from '../components/ServiceCard';
+import useServiceHealth from '../hooks/useServiceHealth';
 import './Infrastructure.css';
 
 function Infrastructure() {
+  const {
+    services,
+    activeServices,
+    loading,
+    error
+  } = useServiceHealth();
+
+  // Find the status of an individual service
+  function getServiceStatus(serviceName) {
+    const service = services.find(
+      item => item.service === serviceName
+    );
+
+    return service ? service.status : 'Unavailable';
+  }
+
   return (
     <div className="infrastructure">
 
@@ -10,6 +28,8 @@ function Infrastructure() {
         <h1>Infrastructure Overview</h1>
         <p>Monitor the containerized architecture of NEXUS.</p>
       </div>
+
+      {error && <p className="infra-error">{error}</p>}
 
       {/* Infrastructure Summary */}
       <section className="infra-summary">
@@ -21,9 +41,9 @@ function Infrastructure() {
         </div>
 
         <div className="infra-summary-card">
-          <span>Total Containers</span>
-          <h2>04</h2>
-          <p>Configured containers</p>
+          <span>Active Services</span>
+          <h2>{loading ? '...' : `${activeServices} / 4`}</h2>
+          <p>Refreshing every 5 seconds</p>
         </div>
 
         <div className="infra-summary-card">
@@ -47,28 +67,28 @@ function Infrastructure() {
           <ServiceCard
             name="API Gateway"
             description="Routes incoming client requests"
-            status="Running"
+            status={loading ? 'Checking...' : getServiceStatus('API Gateway')}
             port="8000"
           />
 
           <ServiceCard
             name="User Service"
             description="Handles user management"
-            status="Running"
+            status={loading ? 'Checking...' : getServiceStatus('User Service')}
             port="8002"
           />
 
           <ServiceCard
             name="Order Service"
             description="Handles order processing"
-            status="Running"
+            status={loading ? 'Checking...' : getServiceStatus('Order Service')}
             port="8003"
           />
 
           <ServiceCard
             name="Notification Service"
             description="Generates order notifications"
-            status="Running"
+            status={loading ? 'Checking...' : getServiceStatus('Notification Service')}
             port="8004"
           />
 

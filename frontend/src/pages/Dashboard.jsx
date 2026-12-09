@@ -1,85 +1,89 @@
 
 import { useEffect, useState } from 'react';
-
 import './Dashboard.css';
+
 import StatCard from '../components/StatCard';
 import ServiceCard from '../components/ServiceCard';
 
 import {
   getUsers,
   getOrders,
-  getNotifications,
-  getGatewayHealth
+  getNotifications
 } from '../services/api';
 
-function Dashboard() {
+import useServiceHealth from '../hooks/useServiceHealth';
 
-  // Store backend data
+function Dashboard() {
   const [users, setUsers] = useState([]);
   const [orders, setOrders] = useState([]);
   const [notifications, setNotifications] = useState([]);
 
-  const [gatewayStatus, setGatewayStatus] = useState('Checking...');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Fetch data when Dashboard loads
+  // Using our custom hook
+  const {
+    services,
+    activeServices,
+    loading: healthLoading,
+    error: healthError
+  } = useServiceHealth();
+
+  // Fetch dashboard data once
   useEffect(() => {
-
     async function fetchDashboardData() {
+      const results = await Promise.allSettled([
+        getUsers(),
+        getOrders(),
+        getNotifications()
+      ]);
 
-      try {
-        const [
-          usersData,
-          ordersData,
-          notificationsData,
-          healthData
-        ] = await Promise.all([
-          getUsers(),
-          getOrders(),
-          getNotifications(),
-          getGatewayHealth()
-        ]);
+      const [usersResult, ordersResult, notificationsResult] = results;
 
-        setUsers(usersData.users || []);
-        setOrders(ordersData.orders || []);
-        setNotifications(notificationsData.notifications || []);
-
-        setGatewayStatus(
-          healthData.status === 'healthy' ? 'Running' : 'Unavailable'
-        );
-
-      } catch (err) {
-        console.error('Dashboard loading error:', err);
-        setError('Unable to fetch backend data.');
-        setGatewayStatus('Unavailable');
-
-      } finally {
-        setLoading(false);
+      if (usersResult.status === 'fulfilled') {
+        setUsers(usersResult.value.users || []);
       }
+
+      if (ordersResult.status === 'fulfilled') {
+        setOrders(ordersResult.value.orders || []);
+      }
+
+      if (notificationsResult.status === 'fulfilled') {
+        setNotifications(
+          notificationsResult.value.notifications || []
+        );
+      }
+
+      if (results.some(result => result.status === 'rejected')) {
+        setError('Some dashboard data is currently unavailable.');
+      }
+
+      setLoading(false);
     }
 
     fetchDashboardData();
-
   }, []);
+
+  // Find the status of an individual service
+  function getServiceStatus(serviceName) {
+    const service = services.find(
+      item => item.service === serviceName
+    );
+
+    return service ? service.status : 'Unavailable';
+  }
 
   return (
     <div className="dashboard">
-
-      {/* Page Heading */}
       <div className="dashboard-heading">
         <h1>Platform Overview</h1>
-        <p>Monitor your NEXUS cloud infrastructure and services.</p>
+        <p>Monitor and manage your NEXUS cloud infrastructure and services.</p>
       </div>
 
-      {/* Error Message */}
-      {error && (
-        <p className="dashboard-error">{error}</p>
-      )}
+      {error && <p className="dashboard-error">{error}</p>}
+      {healthError && <p className="dashboard-error">{healthError}</p>}
 
-      {/* Statistics Section */}
       <section className="stats-grid">
-
         <StatCard
           title="Total Users"
           value={loading ? '...' : users.length}
@@ -94,8 +98,8 @@ function Dashboard() {
 
         <StatCard
           title="Active Services"
-          value={loading ? '...' : gatewayStatus === 'Running' ? '1 / 4' : '0 / 4'}
-          description="Gateway health checked"
+          value={healthLoading ? '...' : `${activeServices} / 4`}
+          description="Refreshing every 5 seconds"
         />
 
         <StatCard
@@ -103,51 +107,44 @@ function Dashboard() {
           value={loading ? '...' : notifications.length}
           description="Notifications generated"
         />
-
       </section>
 
-      {/* Services Section */}
       <section className="services-section">
-
         <div className="section-heading">
           <h2>Microservices</h2>
-          <p>Overview of your NEXUS services</p>
+          <p>Automatic service health monitoring</p>
         </div>
 
         <div className="services-grid">
-
           <ServiceCard
             name="API Gateway"
             description="Central entry point for all requests"
-            status={gatewayStatus === 'Running' ? 'Running' : 'Stopped'}
+            status={healthLoading ? 'Checking...' : getServiceStatus('API Gateway')}
             port="8000"
           />
 
           <ServiceCard
             name="User Service"
             description="Manages user information"
-            status="Running"
+            status={healthLoading ? 'Checking...' : getServiceStatus('User Service')}
             port="8002"
           />
 
           <ServiceCard
             name="Order Service"
             description="Handles order management"
-            status="Running"
+            status={healthLoading ? 'Checking...' : getServiceStatus('Order Service')}
             port="8003"
           />
 
           <ServiceCard
             name="Notification Service"
             description="Manages order notifications"
-            status="Running"
+            status={healthLoading ? 'Checking...' : getServiceStatus('Notification Service')}
             port="8004"
           />
-
         </div>
-
       </section>
-
     </div>
   );
 }

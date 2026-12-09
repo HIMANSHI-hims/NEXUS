@@ -37,3 +37,6 @@ export function getNotifications() {
 export function getGatewayHealth() {
   return apiRequest('/health');
 }
+export function getServicesHealth() {
+  return apiRequest('/services/health');
+}
