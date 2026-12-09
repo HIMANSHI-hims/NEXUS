@@ -1,117 +1,256 @@
-# NEXUS – Microservices-Based Application
+# NEXUS – Cloud-Native Microservices Management Platform
 
-## Overview
-NEXUS is a containerized microservices-based application developed to understand and implement the fundamentals of cloud computing and modern application deployment using Docker.
+NEXUS is a cloud-native application designed to demonstrate microservices architecture, containerization, API Gateway communication and infrastructure monitoring. It provides a centralized dashboard to manage and monitor independent backend services through a React-based interface.
 
-The project follows a microservices architecture, where application components are developed and executed as independent services. Each service performs a specific task and communicates through APIs.
+The project focuses on understanding how modern applications are structured, containerized and prepared for scalable deployment.
 
-## Objectives
-- Understand microservices architecture.
-- Learn containerization using Docker.
-- Build and run independent application services.
-- Implement REST APIs for service communication.
-- Explore container-based application deployment and management.
+## 1. Project Overview
 
-## Working of NEXUS
-- Divide the application: We divide the backend into smaller, independent services, such as User Service, Order Service and Notification Service.
-- Containerize them: We package each service into its own Docker container.
-- Deploy and manage them: We use Kubernetes to deploy, manage and scale these containers. In our project, we'll do this locally rather than paying for a cloud provider.
-- Client sends a request: The frontend sends a request to the API Gateway.
-- Gateway routes the request: It identifies which service should handle the request and forwards it.
-- Service executes: The respective service processes the request and returns the response through the Gateway.
+NEXUS follows a microservices architecture in which application functionality is divided into independently running services.
 
-## Tech Stack
-- **Backend:** Python
-- **Framework:** FastAPI
-- **Containerization:** Docker
-- **Architecture:** Microservices
-- **API Testing:** Browser / REST API requests
+The platform currently consists of:
 
-## Project Structure
+- **User Service:** Handles user management and CRUD operations.
+- **Order Service:** Handles order information and retrieval.
+- **Notification Service:** Generates and stores simulated order notifications.
+- **API Gateway:** Acts as the central entry point and forwards client requests to the appropriate microservice.
+- **Frontend Dashboard:** Provides a centralized interface to monitor services and view application data.
+
+## 2. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js |
+| Frontend Build Tool | Vite |
+| Styling | CSS |
+| Backend Framework | FastAPI |
+| Programming Language | Python |
+| API Communication | REST APIs, HTTPX |
+| API Documentation | Swagger UI |
+| Containerization | Docker |
+| Service Monitoring | FastAPI Health Check Endpoints |
+| Version Control | Git & GitHub |
+
+## 3. System Architecture
+
+The application follows a layered microservices architecture.
+
+**Request Flow:**
+
+1. The user interacts with the React frontend.
+2. The frontend sends API requests to the API Gateway.
+3. The API Gateway forwards requests to the appropriate backend service.
+4. The microservice processes the request and returns a response.
+5. The Gateway forwards the response to the frontend.
+
+**Architecture Components:**
+
+- Frontend communicates with the API Gateway.
+- API Gateway communicates with independent backend services.
+- Each microservice runs inside its own Docker container.
+- Docker containers expose their respective application ports.
+- Health-check endpoints allow the Gateway to monitor service availability.
+
+## 4. Microservices
+
+### User Service
+- Retrieve all registered users.
+- Retrieve a user using their ID.
+- Create new users.
+- Update existing user information.
+- Delete users.
+- Request validation using Pydantic models.
+
+### Order Service
+- Retrieve all orders.
+- Retrieve individual orders using their order IDs.
+
+### Notification Service
+- Generate simulated notifications for placed orders.
+- Store generated notifications.
+- Retrieve notification records.
+
+### API Gateway
+- Provides a centralized entry point.
+- Routes requests to individual microservices.
+- Uses HTTPX for asynchronous service communication.
+- Checks the health of individual services.
+- Aggregates service health information.
+
+## 5. Frontend Dashboard
+
+The React-based dashboard provides:
+
+- **Dashboard Overview:** Displays application statistics and service health.
+- **Infrastructure Overview:** Shows individual microservice statuses and port configurations.
+- **User Management:** Displays registered users retrieved from the User Service.
+- **Orders:** Provides an interface for viewing order information.
+- **Logs:** Provides a dedicated interface for future log-related functionality.
+
+### Dynamic Health Monitoring
+
+NEXUS uses a custom React Hook called `useServiceHealth` to retrieve service health information.
+
+- Fetches health information from the API Gateway.
+- Refreshes service statuses every 5 seconds.
+- Updates the Dashboard and Infrastructure pages when service availability changes.
+- Displays active service counts dynamically.
+
+## 6. Docker Containerization
+
+Each backend microservice and the API Gateway are packaged into separate Docker images.
+
+| Service | Docker Image | Host Port | Container Port |
+|---|---|---:|---:|
+| API Gateway | nexus-api-gateway | 8000 | 8000 |
+| User Service | nexus-user-service | 8002 | 8001 |
+| Order Service | nexus-order-service | 8003 | 8001 |
+| Notification Service | nexus-notification-service | 8004 | 8001 |
+
+**Docker concepts implemented:**
+
+- Dockerfiles for individual services.
+- Building Docker images.
+- Creating and running containers.
+- Port mapping between host and containers.
+- Container lifecycle management.
+- Container-to-host communication.
+
+## 7. Project Structure
+
 ```text
 NEXUS/
 │
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── index.css
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── gateway/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
 ├── services/
-│   └── user-service/
+│   ├── user_service/
+│   │   ├── main.py
+│   │   ├── requirements.txt
+│   │   └── Dockerfile
+│   │
+│   ├── order_service/
+│   │   ├── main.py
+│   │   ├── requirements.txt
+│   │   └── Dockerfile
+│   │
+│   └── notification_service/
 │       ├── main.py
-│       ├── Dockerfile
-│       └── requirements.txt
+│       ├── requirements.txt
+│       └── Dockerfile
 │
 └── README.md
 ```
 
-## Current Features
-- User service implementation.
-- REST API for handling user-related requests.
-- Health check endpoint to monitor service status.
-- JSON-based API responses.
-- Docker image creation and containerized execution.
+## 8. Running the Project
 
-## Getting Started
+### Prerequisites
 
-### 1. Clone the Repository
-```bash
-git clone <repository-url>
-cd NEXUS
+- Python 3.12+
+- Node.js and npm
+- Docker Desktop
+- Git
+
+### Start Docker Desktop
+
+Ensure Docker Desktop is running and the Docker Engine is available.
+
+### Start Backend Containers
+
+From the project root, run:
+
+```powershell
+docker start nexus-user-container
+docker start nexus-order-container
+docker start nexus-notification-container
+docker start nexus-gateway-container
 ```
 
-### 2. Build the Docker Image
-```bash
-docker build -t nexus-user-service:latest ./services/user-service
+Check running containers:
+
+```powershell
+docker ps
 ```
 
-### 3. Run the Container
-```bash
-docker run -d -p 8000:8000 --name nexus-user nexus-user-service:latest
+### Start Frontend
+
+Navigate to the frontend directory:
+
+```powershell
+cd frontend
+npm install
+npm run dev
 ```
 
-### 4. Access the Application
+Open the application:
 
-Open the following URLs in your browser:
+```text
+http://localhost:5173
+```
 
-- Health Check: `http://localhost:8000/health`
-- User API: `http://localhost:8000/users`
+### API Documentation
 
-## Learning Outcomes
-Through NEXUS, the project explores:
-- Microservices-based application design.
-- Docker image creation and container execution.
-- RESTful API development.
-- Service health monitoring.
-- Fundamentals of scalable and distributed application architecture.
+FastAPI Swagger documentation is available at:
 
-## Future Enhancements
-- Add more independent microservices.
-- Implement inter-service communication.
-- Integrate a database for persistent storage.
-- Use Docker Compose for managing multiple containers.
-- Explore cloud deployment.
-## 📚 Key Technology Terminologies
-
-| Terminology | Description |
+| Service | Swagger URL |
 |---|---|
-| **React** | A JavaScript library used to build dynamic and reusable user interfaces through components. |
-| **Vite** | A modern frontend build tool that provides a fast development server, Hot Module Replacement (HMR), and optimized production builds. |
-| **FastAPI** | A Python framework used to develop backend APIs and handle HTTP requests between application components. |
-| **API Gateway** | A central entry point that receives client requests and routes them to the appropriate microservices. |
-| **CORS** | Cross-Origin Resource Sharing, a browser security mechanism that controls which origins are allowed to access resources from another origin. |
-| **Middleware** | A component that processes requests and responses within an application. In NEXUS, CORS middleware manages cross-origin access. |
-| **Swagger UI** | An interactive API documentation and testing interface automatically generated by FastAPI, allowing developers to explore and execute API endpoints. |
-| **REST API** | An architectural approach for communication between applications using HTTP methods such as GET, POST, PUT, and DELETE. |
-| **HTTPX** | A Python HTTP client library used by the API Gateway to send asynchronous requests to backend microservices. |
-| **Docker** | A containerization platform that packages applications and their dependencies into portable, isolated containers. |
-| **Docker Image** | A read-only template containing the application code, runtime, libraries, and dependencies required to create a container. |
-| **Docker Container** | A running instance of a Docker image that executes an application in an isolated environment. |
-| **Hot Module Replacement (HMR)** | A development feature provided by Vite that updates modified modules in the browser without requiring a complete page reload. |
-| **CORS Middleware** | FastAPI middleware configured in NEXUS to permit browser requests from the React frontend running on a different origin. |
-| **Microservices Architecture** | An architectural style in which an application is divided into smaller, independently developed and deployed services, each responsible for a specific functionality. |
+| API Gateway | http://localhost:8000/docs |
+| User Service | http://localhost:8002/docs |
+| Order Service | http://localhost:8003/docs |
+| Notification Service | http://localhost:8004/docs |
 
-### Frontend–Backend Communication
+## 9. Important Technical Concepts
 
-NEXUS uses React with Vite for the frontend and FastAPI for backend services. The frontend communicates with the microservices through a centralized API Gateway, while Docker provides containerization for individual services.
-## Author
-**Himanshi Srivastava**
+| Concept | Description |
+|---|---|
+| Microservices Architecture | Divides an application into independently managed services. |
+| API Gateway | Provides a single entry point for client requests and routes them to backend services. |
+| REST API | Enables communication between applications using HTTP methods. |
+| FastAPI | Python framework for building APIs. |
+| Pydantic | Validates and structures request data. |
+| HTTPX | Python HTTP client used for communication between services. |
+| Docker Image | Template containing application code and its dependencies. |
+| Docker Container | Running instance of a Docker image. |
+| Port Mapping | Connects a host machine port to a container port. |
+| Swagger UI | Interactive interface for API documentation and testing. |
+| CORS | Browser security mechanism controlling cross-origin requests. |
+| React Hooks | Allow functional components to use state and other React features. |
+| Custom Hooks | Encapsulate reusable React logic and stateful behaviour. |
+| Vite | Frontend development server and build tool. |
+| Hot Module Replacement | Updates frontend modules during development without a full page reload. |
+| Polling | Periodically requests updated information from a server. |
+| Health Check | Endpoint used to determine whether a service is responding as expected. |
 
-Computer Science Engineering – Blockchain
-Topics-Cloud Computing Advanced with full-stack implementation
+## 10. Planned Enhancements
 
+The following features are planned for subsequent development:
+
+- PostgreSQL integration for persistent data storage.
+- Docker Volumes for database persistence.
+- Complete CRUD functionality for remaining microservices.
+- Docker Compose for multi-container orchestration.
+- Improved inter-service communication using Docker networking.
+- Kubernetes orchestration and deployment.
+- Prometheus and Grafana for monitoring and visualization.
+- CI/CD automation using GitHub Actions.
+- Cloud deployment using AWS infrastructure.
+
+## 11. Project Objective
+
+The objective of NEXUS is to gain practical experience in designing and developing a containerized microservices-based application while understanding API communication, service independence, infrastructure monitoring and cloud-native deployment practices.
