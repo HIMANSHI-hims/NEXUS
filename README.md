@@ -1,256 +1,189 @@
-# NEXUS – Cloud-Native Microservices Management Platform
+# NEXUS — Cloud-Native Microservices Management Platform
 
-NEXUS is a cloud-native application designed to demonstrate microservices architecture, containerization, API Gateway communication and infrastructure monitoring. It provides a centralized dashboard to manage and monitor independent backend services through a React-based interface.
+NEXUS is a cloud-native microservices management platform built using React, FastAPI, and Docker. It demonstrates service-oriented architecture, containerization, centralized API Gateway routing, database integration, and infrastructure monitoring through an interactive dashboard.
 
-The project focuses on understanding how modern applications are structured, containerized and prepared for scalable deployment.
+## Overview
 
-## 1. Project Overview
+NEXUS consists of independently running microservices responsible for different operations. An API Gateway acts as the single entry point for client requests, while Docker provides isolated environments for individual services.
 
-NEXUS follows a microservices architecture in which application functionality is divided into independently running services.
+The platform also includes a React-based dashboard to monitor service health, view infrastructure status, and manage application data.
 
-The platform currently consists of:
+## Technology Stack
 
-- **User Service:** Handles user management and CRUD operations.
-- **Order Service:** Handles order information and retrieval.
-- **Notification Service:** Generates and stores simulated order notifications.
-- **API Gateway:** Acts as the central entry point and forwards client requests to the appropriate microservice.
-- **Frontend Dashboard:** Provides a centralized interface to monitor services and view application data.
-
-## 2. Technology Stack
-
-| Component | Technology |
+| Category | Technologies |
 |---|---|
-| Frontend | React.js |
-| Frontend Build Tool | Vite |
-| Styling | CSS |
-| Backend Framework | FastAPI |
-| Programming Language | Python |
-| API Communication | REST APIs, HTTPX |
-| API Documentation | Swagger UI |
+| Frontend | React, Vite, CSS |
+| Backend | Python, FastAPI |
+| API Communication | HTTPX, REST APIs |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Database Driver | Psycopg2 |
 | Containerization | Docker |
-| Service Monitoring | FastAPI Health Check Endpoints |
-| Version Control | Git & GitHub |
+| Container Networking | Docker Bridge Network |
+| API Documentation | Swagger UI |
 
-## 3. System Architecture
+## Architecture
 
-The application follows a layered microservices architecture.
+NEXUS follows a microservices architecture consisting of:
 
-**Request Flow:**
+1. **User Service:** Handles user management operations through CRUD APIs.
+2. **Order Service:** Manages and retrieves order information.
+3. **Notification Service:** Generates simulated notifications associated with orders.
+4. **API Gateway:** Provides a centralized entry point and forwards requests to the appropriate microservice.
+5. **PostgreSQL Database:** Provides persistent storage for User Service data.
+6. **Frontend Dashboard:** Displays service health, infrastructure status, users, orders, and notifications.
 
-1. The user interacts with the React frontend.
-2. The frontend sends API requests to the API Gateway.
-3. The API Gateway forwards requests to the appropriate backend service.
-4. The microservice processes the request and returns a response.
-5. The Gateway forwards the response to the frontend.
+## Key Features
 
-**Architecture Components:**
+- Independent microservices with dedicated responsibilities.
+- Centralized API Gateway for request routing.
+- Docker-based containerization of backend services.
+- Inter-container communication through a custom Docker bridge network.
+- PostgreSQL database integration using SQLAlchemy.
+- RESTful CRUD operations for user management.
+- Persistent database storage using Docker volumes.
+- Interactive infrastructure dashboard.
+- Service health monitoring through periodic API checks.
+- API testing and documentation through Swagger UI.
 
-- Frontend communicates with the API Gateway.
-- API Gateway communicates with independent backend services.
-- Each microservice runs inside its own Docker container.
-- Docker containers expose their respective application ports.
-- Health-check endpoints allow the Gateway to monitor service availability.
-
-## 4. Microservices
-
-### User Service
-- Retrieve all registered users.
-- Retrieve a user using their ID.
-- Create new users.
-- Update existing user information.
-- Delete users.
-- Request validation using Pydantic models.
-
-### Order Service
-- Retrieve all orders.
-- Retrieve individual orders using their order IDs.
-
-### Notification Service
-- Generate simulated notifications for placed orders.
-- Store generated notifications.
-- Retrieve notification records.
-
-### API Gateway
-- Provides a centralized entry point.
-- Routes requests to individual microservices.
-- Uses HTTPX for asynchronous service communication.
-- Checks the health of individual services.
-- Aggregates service health information.
-
-## 5. Frontend Dashboard
-
-The React-based dashboard provides:
-
-- **Dashboard Overview:** Displays application statistics and service health.
-- **Infrastructure Overview:** Shows individual microservice statuses and port configurations.
-- **User Management:** Displays registered users retrieved from the User Service.
-- **Orders:** Provides an interface for viewing order information.
-- **Logs:** Provides a dedicated interface for future log-related functionality.
-
-### Dynamic Health Monitoring
-
-NEXUS uses a custom React Hook called `useServiceHealth` to retrieve service health information.
-
-- Fetches health information from the API Gateway.
-- Refreshes service statuses every 5 seconds.
-- Updates the Dashboard and Infrastructure pages when service availability changes.
-- Displays active service counts dynamically.
-
-## 6. Docker Containerization
-
-Each backend microservice and the API Gateway are packaged into separate Docker images.
-
-| Service | Docker Image | Host Port | Container Port |
-|---|---|---:|---:|
-| API Gateway | nexus-api-gateway | 8000 | 8000 |
-| User Service | nexus-user-service | 8002 | 8001 |
-| Order Service | nexus-order-service | 8003 | 8001 |
-| Notification Service | nexus-notification-service | 8004 | 8001 |
-
-**Docker concepts implemented:**
-
-- Dockerfiles for individual services.
-- Building Docker images.
-- Creating and running containers.
-- Port mapping between host and containers.
-- Container lifecycle management.
-- Container-to-host communication.
-
-## 7. Project Structure
+## Project Structure
 
 ```text
 NEXUS/
 │
 ├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── index.css
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
+│   └── src/
 │
 ├── gateway/
 │   ├── main.py
-│   ├── requirements.txt
 │   └── Dockerfile
 │
 ├── services/
 │   ├── user_service/
 │   │   ├── main.py
+│   │   ├── database.py
+│   │   ├── models.py
 │   │   ├── requirements.txt
 │   │   └── Dockerfile
 │   │
 │   ├── order_service/
 │   │   ├── main.py
-│   │   ├── requirements.txt
 │   │   └── Dockerfile
 │   │
 │   └── notification_service/
 │       ├── main.py
-│       ├── requirements.txt
 │       └── Dockerfile
 │
 └── README.md
 ```
 
-## 8. Running the Project
+## Database Design
+
+NEXUS uses PostgreSQL for persistent storage.
+
+The User Service connects to PostgreSQL through SQLAlchemy, which provides ORM-based database interaction.
+
+- `database.py`: Configures the database engine and session management.
+- `models.py`: Defines the database table structure.
+- `main.py`: Implements API endpoints and database operations.
+
+A Docker named volume is used to preserve database files independently of the PostgreSQL container lifecycle.
+
+## API Endpoints
+
+### User Service
+- `GET /health` — Check service health.
+- `GET /users` — Retrieve all users.
+- `GET /users/{user_id}` — Retrieve a specific user.
+- `POST /users` — Create a user.
+- `PUT /users/{user_id}` — Update a user.
+- `DELETE /users/{user_id}` — Delete a user.
+
+### Order Service
+- `GET /health`
+- `GET /orders`
+- `GET /orders/{order_id}`
+
+### Notification Service
+- `GET /health`
+- `GET /notifications`
+- `POST /notify/{order_id}`
+
+### API Gateway
+- `GET /health`
+- `GET /services/health`
+- `GET /users`
+- `GET /orders`
+- `GET /notifications`
+
+## Running the Project
 
 ### Prerequisites
-
 - Python 3.12+
 - Node.js and npm
 - Docker Desktop
 - Git
 
-### Start Docker Desktop
+### Backend
+Each backend service has its own dependencies and Dockerfile.
 
-Ensure Docker Desktop is running and the Docker Engine is available.
+Build an individual service image from the project root:
 
-### Start Backend Containers
-
-From the project root, run:
-
-```powershell
-docker start nexus-user-container
-docker start nexus-order-container
-docker start nexus-notification-container
-docker start nexus-gateway-container
+```bash
+docker build -t nexus-user-service ./services/user_service
 ```
 
-Check running containers:
+Run the container:
 
-```powershell
-docker ps
+```bash
+docker run -d \
+  --name nexus-user-container \
+  --network nexus-network \
+  -p 8002:8001 \
+  nexus-user-service
 ```
 
-### Start Frontend
+### Frontend
 
 Navigate to the frontend directory:
 
-```powershell
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the application:
+The Vite development server runs at:
 
 ```text
 http://localhost:5173
 ```
 
-### API Documentation
+## Current Development Status
 
-FastAPI Swagger documentation is available at:
+- [x] Microservices architecture established.
+- [x] User, Order, and Notification services implemented.
+- [x] FastAPI API Gateway implemented.
+- [x] Docker images and containers created.
+- [x] React-based monitoring dashboard implemented.
+- [x] Service health monitoring implemented.
+- [x] PostgreSQL container and persistent volume configured.
+- [x] SQLAlchemy models and database connection module created.
+- [x] User Service updated for database-backed CRUD operations.
+- [ ] Complete User Service database connectivity and CRUD testing.
+- [ ] Extend database integration to other services where appropriate.
+- [ ] Docker Compose orchestration.
+- [ ] Kubernetes deployment.
+- [ ] Prometheus and Grafana monitoring.
+- [ ] CI/CD automation using GitHub Actions.
+- [ ] Cloud deployment.
 
-| Service | Swagger URL |
-|---|---|
-| API Gateway | http://localhost:8000/docs |
-| User Service | http://localhost:8002/docs |
-| Order Service | http://localhost:8003/docs |
-| Notification Service | http://localhost:8004/docs |
+## Future Enhancements
 
-## 9. Important Technical Concepts
+NEXUS is being developed incrementally to explore container orchestration, infrastructure monitoring, automated deployment, and cloud-native application management.
 
-| Concept | Description |
-|---|---|
-| Microservices Architecture | Divides an application into independently managed services. |
-| API Gateway | Provides a single entry point for client requests and routes them to backend services. |
-| REST API | Enables communication between applications using HTTP methods. |
-| FastAPI | Python framework for building APIs. |
-| Pydantic | Validates and structures request data. |
-| HTTPX | Python HTTP client used for communication between services. |
-| Docker Image | Template containing application code and its dependencies. |
-| Docker Container | Running instance of a Docker image. |
-| Port Mapping | Connects a host machine port to a container port. |
-| Swagger UI | Interactive interface for API documentation and testing. |
-| CORS | Browser security mechanism controlling cross-origin requests. |
-| React Hooks | Allow functional components to use state and other React features. |
-| Custom Hooks | Encapsulate reusable React logic and stateful behaviour. |
-| Vite | Frontend development server and build tool. |
-| Hot Module Replacement | Updates frontend modules during development without a full page reload. |
-| Polling | Periodically requests updated information from a server. |
-| Health Check | Endpoint used to determine whether a service is responding as expected. |
+Planned enhancements include Kubernetes-based orchestration, centralized metrics monitoring, CI/CD pipelines, and eventual cloud deployment.
 
-## 10. Planned Enhancements
+## Project Objective
 
-The following features are planned for subsequent development:
-
-- PostgreSQL integration for persistent data storage.
-- Docker Volumes for database persistence.
-- Complete CRUD functionality for remaining microservices.
-- Docker Compose for multi-container orchestration.
-- Improved inter-service communication using Docker networking.
-- Kubernetes orchestration and deployment.
-- Prometheus and Grafana for monitoring and visualization.
-- CI/CD automation using GitHub Actions.
-- Cloud deployment using AWS infrastructure.
-
-## 11. Project Objective
-
-The objective of NEXUS is to gain practical experience in designing and developing a containerized microservices-based application while understanding API communication, service independence, infrastructure monitoring and cloud-native deployment practices.
+The primary objective of NEXUS is to understand and implement practical cloud-native concepts through a hands-on project, focusing on microservices architecture, containerization, networking, database persistence, and infrastructure management.
