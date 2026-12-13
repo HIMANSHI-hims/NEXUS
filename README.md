@@ -21,7 +21,6 @@ The platform also includes a React-based dashboard to monitor service health, vi
 | Containerization | Docker |
 | Container Networking | Docker Bridge Network |
 | API Documentation | Swagger UI |
-
 ## Architecture
 
 NEXUS follows a microservices architecture consisting of:
