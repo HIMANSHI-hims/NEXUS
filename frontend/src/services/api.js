@@ -1,7 +1,10 @@
 
 const API_BASE_URL = 'http://localhost:8000';
 
+// ==============================
 // GENERIC API REQUEST HANDLER
+// ==============================
+
 async function apiRequest(endpoint, method = 'GET', body = null) {
   try {
     const options = {
@@ -43,27 +46,22 @@ async function apiRequest(endpoint, method = 'GET', body = null) {
 // USER SERVICE API FUNCTIONS
 // ==============================
 
-// Fetch all users
 export function getUsers() {
   return apiRequest('/users');
 }
 
-// Fetch a single user
 export function getUser(userId) {
   return apiRequest(`/users/${userId}`);
 }
 
-// Create a user
 export function createUser(userData) {
   return apiRequest('/users', 'POST', userData);
 }
 
-// Update a user
 export function updateUser(userId, userData) {
   return apiRequest(`/users/${userId}`, 'PUT', userData);
 }
 
-// Delete a user
 export function deleteUser(userId) {
   return apiRequest(`/users/${userId}`, 'DELETE');
 }
@@ -75,6 +73,10 @@ export function deleteUser(userId) {
 
 export function getOrders() {
   return apiRequest('/orders');
+}
+
+export function createAdminOrder(orderData) {
+  return apiRequest('/admin/orders', 'POST', orderData);
 }
 
 
