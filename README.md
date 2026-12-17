@@ -8,7 +8,7 @@ The project uses independent backend services built with FastAPI, a centralized 
 
 NEXUS demonstrates how a distributed application can be designed using independently managed services that communicate through a centralized API Gateway.
 
-The platform provides an administrative interface for managing users and orders while monitoring the health of backend services...
+The platform provides an administrative interface for managing users and orders while monitoring the health of backend services.
 
 ## Architecture
 
