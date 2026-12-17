@@ -320,6 +320,7 @@ The core NEXUS implementation includes:
 - PostgreSQL database integration.
 - Docker containerization and networking.
 - User and Order CRUD operations.
+- Partial frontend connection done successfully.
 - Integrated Admin Order-Creation workflow.
 - Service health monitoring.
 
