@@ -1,6 +1,6 @@
 
 from fastapi import FastAPI, HTTPException, Depends
-from pydantic import BaseModel
+from pydantic import BaseModel,EmailStr
 from sqlalchemy.orm import Session
 
 from database import engine, SessionLocal, Base
@@ -22,7 +22,7 @@ def create_tables():
 # Pydantic model for incoming user data
 class User(BaseModel):
     name: str
-    email: str
+    email: EmailStr
 
 
 # Database session dependency
