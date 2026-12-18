@@ -22,6 +22,7 @@ def create_tables():
 # Pydantic model for incoming user data
 class User(BaseModel):
     name: str
+    email: str
 
 
 # Database session dependency
@@ -67,11 +68,40 @@ def get_user(user_id: int, db: Session = Depends(get_db)):
 
     return user
 
+@app.get("/users/by-email/{email}")
+def get_user_by_email(email: str, db: Session = Depends(get_db)):
+
+    user = db.query(UserModel).filter(
+        UserModel.email == email
+    ).first()
+
+    if not user:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
+
+    return user
+
 
 # CREATE A USER
 @app.post("/users")
 def create_user(user: User, db: Session = Depends(get_db)):
-    new_user = UserModel(name=user.name)
+
+    existing_user = db.query(UserModel).filter(
+        UserModel.email == user.email
+    ).first()
+
+    if existing_user:
+        raise HTTPException(
+            status_code=409,
+            detail="A user with this email already exists"
+        )
+
+    new_user = UserModel(
+        name=user.name,
+        email=user.email
+    )
 
     db.add(new_user)
     db.commit()
@@ -81,7 +111,6 @@ def create_user(user: User, db: Session = Depends(get_db)):
         "message": "User created successfully",
         "user": new_user
     }
-
 
 # UPDATE A USER
 @app.put("/users/{user_id}")
@@ -100,7 +129,19 @@ def update_user(
             detail="User not found"
         )
 
+    duplicate_email = db.query(UserModel).filter(
+        UserModel.email == user.email,
+        UserModel.id != user_id
+    ).first()
+
+    if duplicate_email:
+        raise HTTPException(
+            status_code=409,
+            detail="This email is already registered"
+        )
+
     existing_user.name = user.name
+    existing_user.email = user.email
 
     db.commit()
     db.refresh(existing_user)
@@ -109,8 +150,6 @@ def update_user(
         "message": "User updated successfully",
         "user": existing_user
     }
-
-
 # DELETE A USER
 @app.delete("/users/{user_id}")
 def delete_user(user_id: int, db: Session = Depends(get_db)):

@@ -27,8 +27,18 @@ NOTIFICATION_SERVICE = "http://host.docker.internal:8004"
 
 
 # PYDANTIC MODEL
+
 class User(BaseModel):
     name: str
+    email: str
+
+
+class AdminOrder(BaseModel):
+    name: str
+    email: str
+    product: str
+    amount: int
+
 
 
 # HELPER FUNCTION: FORWARD REQUESTS
@@ -118,6 +128,54 @@ async def get_orders():
         "GET",
         f"{ORDER_SERVICE}/orders"
     )
+
+@app.post("/admin/orders")
+async def create_admin_order(order: AdminOrder):
+
+    # STEP 1: Check whether the customer already exists
+    try:
+        user = await forward_request(
+            "GET",
+            f"{USER_SERVICE}/users/by-email/{order.email}"
+        )
+
+    except HTTPException as exc:
+
+        if exc.status_code != 404:
+            raise
+
+        # STEP 2: Register a new customer if not found
+        user_response = await forward_request(
+            "POST",
+            f"{USER_SERVICE}/users",
+            json={
+                "name": order.name,
+                "email": order.email
+            }
+        )
+
+        user = user_response["user"]
+
+    # STEP 3: Extract the customer ID
+    user_id = user["id"]
+
+    # STEP 4: Create the order using the customer ID
+    order_response = await forward_request(
+        "POST",
+        f"{ORDER_SERVICE}/orders",
+        json={
+            "user_id": user_id,
+            "product": order.product,
+            "amount": order.amount
+        }
+    )
+
+    # STEP 5: Return the complete result
+    return {
+        "message": "Order created successfully",
+        "customer": user,
+        "order": order_response
+    }
 
 
 # ==============================
