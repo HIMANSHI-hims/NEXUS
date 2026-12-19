@@ -19,16 +19,18 @@ function Orders() {
   });
 
   // Fetch orders from backend
-  async function fetchOrders() {
-    try {
-      const data = await getOrders();
-      setOrders(data.orders || []);
-    } catch (err) {
-      setError('Unable to fetch orders.');
-    } finally {
-      setLoading(false);
-    }
+async function fetchOrders() {
+  try {
+    const data = await getOrders();
+
+    setOrders(data.orders || []);
+    setError('');
+  } catch (err) {
+    setError('Unable to fetch orders.');
+  } finally {
+    setLoading(false);
   }
+}
 
   useEffect(() => {
     fetchOrders();
@@ -80,9 +82,9 @@ function Orders() {
 
   // Calculate summary values
   const totalRevenue = orders.reduce(
-    (total, order) => total + order.amount,
-    0
-  );
+  (total, order) => total + Number(order.amount || 0),
+  0
+);
 
   return (
     <div className="orders-page">
@@ -227,7 +229,7 @@ function Orders() {
                     <td>#{order.order_id}</td>
                     <td>{order.user_id}</td>
                     <td>{order.product}</td>
-                    <td>₹{order.amount.toLocaleString('en-IN')}</td>
+                    <td>₹{Number(order.amount).toLocaleString('en-IN')}</td>
                   </tr>
                 ))
               )}
