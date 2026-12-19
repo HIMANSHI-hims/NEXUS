@@ -1,5 +1,22 @@
 # NEXUS — Cloud-Based E-Commerce Management Platform
 
+
+flowchart TB
+    A["React + Vite Frontend"] --> B["API Gateway - FastAPI :8000"]
+
+    B --> C["User Service :8002"]
+    B --> D["Order Service :8003"]
+    B --> E["Notification Service :8004"]
+
+    C --> F[("PostgreSQL")]
+    D --> F
+
+    G["Docker Compose"] -. manages .-> B
+    G -. manages .-> C
+    G -. manages .-> D
+    G -. manages .-> E
+    G -. manages .-> F
+
 **NEXUS** is a microservices-based cloud computing project designed to demonstrate distributed application development, containerization, API management, database integration, and inter-service communication. It provides an administrative platform for managing customers, orders, and notifications through independent backend services connected using a centralized API Gateway.
 
 ---
