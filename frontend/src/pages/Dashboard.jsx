@@ -8,7 +8,8 @@ import ServiceCard from '../components/ServiceCard';
 import {
   getUsers,
   getOrders,
-  getNotifications
+  getNotifications,
+  createAdminOrder
 } from '../services/api';
 
 import useServiceHealth from '../hooks/useServiceHealth';
@@ -21,7 +22,18 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Using our custom hook
+  // Admin order form state
+  const [orderData, setOrderData] = useState({
+    name: '',
+    email: '',
+    product: '',
+    amount: ''
+  });
+
+  const [submitting, setSubmitting] = useState(false);
+  const [orderSuccess, setOrderSuccess] = useState('');
+
+  // Custom service health hook
   const {
     services,
     activeServices,
@@ -29,7 +41,7 @@ function Dashboard() {
     error: healthError
   } = useServiceHealth();
 
-  // Fetch dashboard data once
+  // Fetch dashboard data
   useEffect(() => {
     async function fetchDashboardData() {
       const results = await Promise.allSettled([
@@ -64,7 +76,60 @@ function Dashboard() {
     fetchDashboardData();
   }, []);
 
-  // Find the status of an individual service
+  // Handle form input changes
+  function handleOrderChange(event) {
+    const { name, value } = event.target;
+
+    setOrderData(previous => ({
+      ...previous,
+      [name]: value
+    }));
+
+    setOrderSuccess('');
+    setError('');
+  }
+
+  // Create order through API Gateway
+  async function handleCreateOrder(event) {
+    event.preventDefault();
+
+    setSubmitting(true);
+    setError('');
+    setOrderSuccess('');
+
+    try {
+      await createAdminOrder({
+        name: orderData.name.trim(),
+        email: orderData.email.trim(),
+        product: orderData.product.trim(),
+        amount: Number(orderData.amount)
+      });
+
+      setOrderSuccess('Order created successfully!');
+
+      setOrderData({
+        name: '',
+        email: '',
+        product: '',
+        amount: ''
+      });
+
+      // Refresh order statistics and order data
+      try {
+        const updatedOrders = await getOrders();
+        setOrders(updatedOrders.orders || []);
+      } catch (refreshError) {
+        console.error('Order refresh failed:', refreshError);
+      }
+
+    } catch (err) {
+      setError(err.message || 'Unable to create order.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  // Find individual service status
   function getServiceStatus(serviceName) {
     const service = services.find(
       item => item.service === serviceName
@@ -75,15 +140,21 @@ function Dashboard() {
 
   return (
     <div className="dashboard">
+
+      {/* DASHBOARD HEADING */}
       <div className="dashboard-heading">
         <h1>Platform Overview</h1>
-        <p>Monitor and manage your NEXUS cloud infrastructure and services.</p>
+        <p>
+          Monitor and manage your NEXUS cloud infrastructure and services.
+        </p>
       </div>
 
       {error && <p className="dashboard-error">{error}</p>}
       {healthError && <p className="dashboard-error">{healthError}</p>}
 
+      {/* STATISTICS */}
       <section className="stats-grid">
+
         <StatCard
           title="Total Users"
           value={loading ? '...' : users.length}
@@ -107,15 +178,19 @@ function Dashboard() {
           value={loading ? '...' : notifications.length}
           description="Notifications generated"
         />
+
       </section>
 
+      {/* MICROSERVICES */}
       <section className="services-section">
+
         <div className="section-heading">
           <h2>Microservices</h2>
           <p>Automatic service health monitoring</p>
         </div>
 
         <div className="services-grid">
+
           <ServiceCard
             name="API Gateway"
             description="Central entry point for all requests"
@@ -143,8 +218,113 @@ function Dashboard() {
             status={healthLoading ? 'Checking...' : getServiceStatus('Notification Service')}
             port="8004"
           />
+
         </div>
       </section>
+
+      {/* ADMIN ORDER CREATION */}
+      <section className="admin-order-section">
+
+        <div className="section-heading">
+          <h2>Create New Order</h2>
+          <p>
+            Register a customer and create an order through the NEXUS API Gateway.
+          </p>
+        </div>
+
+        <form
+          className="admin-order-form"
+          onSubmit={handleCreateOrder}
+        >
+
+          <div className="form-grid">
+
+            <div className="form-group">
+              <label htmlFor="customer-name">
+                Customer Name
+              </label>
+
+              <input
+                id="customer-name"
+                type="text"
+                name="name"
+                placeholder="Enter customer name"
+                value={orderData.name}
+                onChange={handleOrderChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="customer-email">
+                Customer Email
+              </label>
+
+              <input
+                id="customer-email"
+                type="email"
+                name="email"
+                placeholder="Enter customer email"
+                value={orderData.email}
+                onChange={handleOrderChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="order-product">
+                Product Name
+              </label>
+
+              <input
+                id="order-product"
+                type="text"
+                name="product"
+                placeholder="Enter product name"
+                value={orderData.product}
+                onChange={handleOrderChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="order-amount">
+                Amount
+              </label>
+
+              <input
+                id="order-amount"
+                type="number"
+                name="amount"
+                placeholder="Enter amount"
+                min="1"
+                step="1"
+                value={orderData.amount}
+                onChange={handleOrderChange}
+                required
+              />
+            </div>
+
+          </div>
+
+          <button
+            type="submit"
+            className="create-order-button"
+            disabled={submitting}
+          >
+            {submitting ? 'Creating Order...' : 'Create Order'}
+          </button>
+
+          {orderSuccess && (
+            <p className="order-success">
+              {orderSuccess}
+            </p>
+          )}
+
+        </form>
+
+      </section>
+
     </div>
   );
 }
