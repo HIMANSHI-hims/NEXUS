@@ -1,55 +1,198 @@
 # NEXUS — Cloud-Based E-Commerce Management Platform
 
-NEXUS is a cloud computing project designed to demonstrate a microservices-based e-commerce management platform. It follows a distributed architecture in which different application functionalities are separated into independent services that communicate through a centralized API Gateway. The project focuses on understanding core cloud computing concepts such as microservices architecture, containerization, inter-service communication, database persistence, API management, and service health monitoring.
+**NEXUS** is a microservices-based cloud computing project designed to demonstrate distributed application development, containerization, API management, database integration, and inter-service communication. It provides an administrative platform for managing customers, orders, and notifications through independent backend services connected using a centralized API Gateway.
 
-## Project Overview
+---
 
-NEXUS consists of a React-based administrative frontend, a FastAPI-powered API Gateway, and independent backend microservices for user management, order management, and notifications. Each microservice is responsible for a specific business function, allowing the application to maintain modularity and separation of concerns. The API Gateway acts as the central entry point for frontend requests and forwards them to the appropriate backend service.
+## 1. System Architecture
 
-## Architecture and Implementation
+NEXUS follows a microservices architecture in which each backend service handles a specific responsibility. The React frontend communicates with the backend through the API Gateway, which routes requests to the appropriate microservice.
 
-The frontend is developed using React and Vite, providing an administrative dashboard for monitoring the platform. The dashboard displays dynamic statistics such as total registered users, total orders, active microservices, and generated notifications. It also includes automatic service health monitoring, allowing administrators to view the operational status of individual microservices.
+```text
+                  NEXUS PLATFORM
+                        |
+                React + Vite Frontend
+                        |
+                  API Gateway
+                    FastAPI
+                   Port 8000
+                        |
+          +-------------+-------------+
+          |             |             |
+          v             v             v
+      User Service  Order Service  Notification
+       FastAPI       FastAPI        Service
+       Port 8002     Port 8003      Port 8004
+          |             |             |
+          v             v             v
+       PostgreSQL Database
+              |
+         Docker Network
+```
 
-The backend is implemented using FastAPI and follows a microservices architecture. The User Service handles customer registration, retrieval, and management, while the Order Service manages order creation, retrieval, updating, and deletion. The Notification Service is responsible for handling notification-related functionality. Each service operates independently and exposes its own REST API.
+*Note: The diagram represents the logical service architecture. PostgreSQL is the shared relational database infrastructure, with the User and Order Services using their respective database models.*
 
-The NEXUS API Gateway serves as the central communication layer between the frontend and backend services. It forwards requests to the appropriate microservice using HTTP communication. It also implements an administrative order-creation workflow in which the Gateway checks whether a customer already exists using their email address. If the customer is not registered, the Gateway creates a new customer through the User Service, retrieves the generated user ID, and forwards the order details to the Order Service. This demonstrates inter-service communication and service orchestration.
+---
 
-## Database Management
+## 2. Technology Stack
 
-PostgreSQL is used as the relational database for storing application data. SQLAlchemy is integrated into the backend services to provide object-relational mapping (ORM) and database operations. The User Service and Order Service use database models to manage their respective records, replacing the earlier in-memory data approach with persistent database-backed operations.
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript, CSS |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Containerization | Docker, Docker Compose |
+| API Communication | REST APIs, HTTPX |
+| Documentation | Swagger UI / OpenAPI |
 
-## Containerization and Infrastructure
+---
 
-Docker and Docker Compose are used to containerize and manage the NEXUS application services. The services communicate through a shared Docker network, while PostgreSQL provides centralized relational data storage. Docker-based deployment allows individual services to be managed independently and simplifies the development and execution of the distributed application.
+## 3. Microservices Overview
 
-## Technology Stack
+| Service | Port | Responsibility |
+|---|---:|---|
+| API Gateway | 8000 | Central request routing and orchestration |
+| User Service | 8002 | Customer registration and management |
+| Order Service | 8003 | Order management and CRUD operations |
+| Notification Service | 8004 | Notification management |
 
-- **Frontend:** React, Vite, JavaScript, CSS
-- **Backend:** Python, FastAPI
-- **Database:** PostgreSQL
-- **ORM:** SQLAlchemy
-- **Containerization:** Docker, Docker Compose
-- **API Communication:** REST APIs, HTTPX
-- **API Documentation:** Swagger UI / OpenAPI
-- **Architecture:** Microservices Architecture
+Each service operates independently and exposes REST API endpoints. The API Gateway provides a unified entry point for frontend communication and handles request forwarding between services.
 
-## Current Features
+---
 
-- Administrative dashboard with dynamic platform statistics.
-- Independent User, Order, and Notification microservices.
-- Centralized API Gateway for backend communication.
-- Database-backed user and order management.
-- Complete CRUD functionality in the User and Order Services.
-- Automated customer lookup and registration during admin order creation.
-- Order creation through the React administrative dashboard.
-- Automatic refresh of order statistics after successful order creation.
-- Individual microservice health monitoring.
-- Docker-based service management and networking.
+## 4. Admin Order-Creation Workflow
 
-## Project Objective
+One of the key features of NEXUS is its administrative order-creation workflow. The administrator can create an order through the React dashboard without manually entering a customer ID.
 
-The primary objective of NEXUS is to demonstrate how a distributed application can be designed using independent microservices, centralized API management, relational database integration, and containerized infrastructure. The project emphasizes practical implementation and understanding of cloud computing concepts rather than simply developing a conventional e-commerce interface.
+The Gateway coordinates the User Service and Order Service to complete this operation.
 
-## Project Status
+```text
+       Admin Dashboard
+              |
+       Enter Customer Details
+       + Product Information
+              |
+              v
+          API Gateway
+              |
+              v
+       Check Customer Email
+              |
+         Customer Exists?
+           /       \
+         Yes        No
+          |          |
+          |     Create Customer
+          |     through User Service
+          |          |
+          +-----+----+
+                |
+          Retrieve User ID
+                |
+                v
+          Order Service
+                |
+          Create New Order
+                |
+                v
+           PostgreSQL
+                |
+                v
+       Return Success Response
+                |
+                v
+       Refresh Dashboard Data
+```
 
-The core microservices, database integration, API Gateway, dashboard monitoring, and administrative order-creation workflow have been implemented. Further work is focused on completing the frontend integration with the Order Service through the API Gateway and conducting a final architectural review.
+This workflow demonstrates service orchestration, inter-service communication, customer lookup, automatic customer registration, and database-backed order creation.
+
+---
+
+## 5. Frontend Dashboard
+
+The NEXUS administrative dashboard provides a centralized interface for monitoring and managing the platform. It displays dynamic statistics for registered users, total orders, active microservices, and generated notifications.
+
+The dashboard also includes automatic service health monitoring through a custom React hook. Administrators can view the operational status of individual microservices and create new customer orders using the integrated order-creation form.
+
+---
+
+## 6. Database and Persistence
+
+PostgreSQL is used as the relational database, while SQLAlchemy provides ORM-based database interaction. The User Service and Order Service maintain their respective database models and support database-backed CRUD operations.
+
+This implementation replaces the earlier in-memory storage approach with persistent relational data management.
+
+---
+
+## 7. Containerization and Infrastructure
+
+Docker and Docker Compose are used to containerize and manage the NEXUS services. The containers communicate through a shared Docker network, while the database provides relational storage for application records.
+
+The containerized architecture makes it possible to manage individual services independently and provides a consistent development environment.
+
+---
+
+## 8. Implemented Features
+
+- Microservices-based backend architecture.
+- Centralized FastAPI API Gateway.
+- Database-backed User and Order Services.
+- Complete CRUD operations for users and orders.
+- Automated customer lookup and registration.
+- Admin order creation through the React dashboard.
+- Inter-service communication using HTTPX.
+- PostgreSQL integration with SQLAlchemy.
+- Docker-based containerization and networking.
+- Dynamic administrative dashboard.
+- Automatic microservice health monitoring.
+- Swagger UI documentation for backend APIs.
+
+---
+
+## 9. Project Structure
+
+```text
+NEXUS/
+|
+|-- frontend/
+|   |-- src/
+|       |-- components/
+|       |-- pages/
+|       |-- services/
+|       |-- hooks/
+|
+|-- gateway/
+|   |-- main.py
+|
+|-- services/
+|   |-- user_service/
+|   |-- order_service/
+|   |-- notification_service/
+|
+|-- docker-compose.yml
+|-- README.md
+```
+
+---
+
+## 10. Project Objectives
+
+The primary objective of NEXUS is to implement and understand core cloud computing concepts through a practical distributed application. It demonstrates how independent microservices can communicate through a centralized API Gateway, how relational databases can support persistent application data, and how Docker can simplify service deployment and management.
+
+---
+
+## 11. Current Project Status
+
+The core microservices, API Gateway, PostgreSQL integration, Docker-based infrastructure, administrative dashboard, service health monitoring, and Admin Order-Creation workflow have been implemented successfully.
+
+The remaining planned work focuses on completing the agreed frontend integration with the Order Service through the API Gateway and performing a final architectural review.
+
+---
+
+**Project:** NEXUS — Cloud Computing Project  
+**Architecture:** Microservices  
+**Backend:** FastAPI  
+**Frontend:** React + Vite  
+**Database:** PostgreSQL  
+**Containerization:** Docker + Docker Compose
