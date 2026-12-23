@@ -6,7 +6,7 @@
 
 ## 1. System Architecture
 
-NEXUS follows a microservices architecture in which each backend service handles a specific responsibility. The React frontend communicates with the backend through the API Gateway, which routes requests to the appropriate microservice.
+NEXUS follows a microservices architecture in which each backend service handles a specific responsibility. The React frontend communicates with the backend through the API Gateway, which routes requests to the appropriate microservice.   
 
 ```text
                   NEXUS PLATFORM
