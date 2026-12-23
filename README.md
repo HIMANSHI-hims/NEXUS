@@ -1,6 +1,6 @@
 # NEXUS — Cloud-Based E-Commerce Management Platform
 
-**NEXUS** is a microservices-based cloud computing project designed to demonstrate distributed application development, containerization, API management, database integration, and inter-service communication. It provides an administrative platform for managing customers, orders, and notifications through independent backend services connected using a centralized API Gateway.
+**NEXUS** is a microservices-based cloud computing project designed to demonstrate distributed application development, containerization, API management, database integration, and inter-service communication. It provides an administrative platform for managing customers, orders, and notifications through independent backend services connected using a centralized API Gateway.     
 
 ---
 
